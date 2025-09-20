@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard - PrecisionAgri</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container row">
+      <div><strong>PrecisionAgri</strong></div>
+      <div>Welcome, {{ username }} · <a href="/logout">Logout</a></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid">
+      <div class="card">
+        <h3>Post image / voice</h3>
+        <form id="uploadForm">
+          <input type="file" id="imageInput" accept="image/*" />
+          <textarea id="caption" placeholder="Describe the problem or crop (or use voice)"></textarea>
+          <div class="row">
+            <input id="lat" placeholder="lat (optional)" />
+            <input id="lon" placeholder="lon (optional)" />
+          </div>
+          <div>
+            <button id="voiceBtn" type="button" class="btn">Start voice → text</button>
+            <span id="voiceStatus" class="muted"></span>
+          </div>
+          <input type="hidden" id="voice_text" />
+          <button type="button" id="uploadBtn" class="btn primary">Upload</button>
+        </form>
+        <div id="uploadResult"></div>
+      </div>
+
+      <div class="card">
+        <h3>Weather & Alerts</h3>
+        <div>
+          <input id="alertLat" placeholder="lat" />
+          <input id="alertLon" placeholder="lon" />
+          <input id="alertPhone" placeholder="phone to notify (E.164)" />
+          <button id="checkAlertBtn" class="btn">Check & Notify</button>
+        </div>
+        <pre id="alertResult" class="mono small"></pre>
+      </div>
+
+      <div class="card">
+        <h3>Satellite metadata</h3>
+        <div class="row">
+          <input id="satLat" placeholder="lat" />
+          <input id="satLon" placeholder="lon" />
+        </div>
+        <button id="satBtn" class="btn">Get Satellite Data</button>
+        <pre id="satResult" class="mono small"></pre>
+      </div>
+
+      <div class="card">
+        <h3>Feed</h3>
+        <div id="feedArea">
+          <!-- posts loaded by JS -->
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Chatbox (AI helper)</h3>
+        <div id="chatbox" class="chatbox">
+          <div id="chatMessages"></div>
+          <div class="row">
+            <input id="chatInput" placeholder="Ask about pests, irrigation, pesticides..." />
+            <button id="chatSend" class="btn">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Market price prediction</h3>
+        <input id="cropName" placeholder="crop e.g. wheat" />
+        <button id="predictBtn" class="btn">Predict next month price</button>
+        <div id="priceResult" class="muted"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGRISIS - Smart Farming Platform</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="login-container">
+                <div class="login-header">
+                    <h2><i class="fas fa-seedling"></i> AGRISIS</h2>
+                    <p>Smart Farming for Sustainable Future</p>
+                </div>
+                
+                <div class="login-tabs">
+                    <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                    <button class="tab-btn" onclick="switchTab('register')">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="loginUsername" placeholder="Username or Phone" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+
+                <form id="registerForm" class="auth-form hidden">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="registerName" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="registerPhone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="registerLocation" placeholder="Farm Location" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-seedling"></i>
+                        <select id="registerCropType" required>
+                            <option value="">Select Primary Crop</option>
+                            <option value="rice">Rice</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="corn">Corn</option>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="fruits">Fruits</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="registerPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard" class="dashboard hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <span>AgriAdvisor</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#" onclick="showSection('home')" class="nav-link active">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="#" onclick="showSection('community')" class="nav-link">
+                        <i class="fas fa-users"></i> Community
+                    </a>
+                    <a href="#" onclick="showSection('weather')" class="nav-link">
+                        <i class="fas fa-cloud-sun"></i> Weather
+                    </a>
+                    <a href="#" onclick="showSection('analysis')" class="nav-link">
+                        <i class="fas fa-satellite"></i> Analysis
+                    </a>
+                    <a href="#" onclick="showSection('chat')" class="nav-link">
+                        <i class="fas fa-comments"></i> AI Chat
+                    </a>
+                </nav>
+                <div class="user-menu">
+                    <span id="userName">Farmer</span>
+                    <button onclick="logout()" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Home Section -->
+        <section id="homeSection" class="section active">
+            <div class="container">
+                <div class="welcome-card">
+                    <h1>Welcome to Smart Farming Dashboard</h1>
+                    <p>Get personalized recommendations, connect with farmers, and optimize your crop yields</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="currentTemp">--°C</h3>
+                            <p>Current Temperature</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="humidity">--%</h3>
+                            <p>Humidity</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="cropHealth">Good</h3>
+                            <p>Crop Health</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="marketPrice">₹2,500</h3>
+                            <p>Market Price/Quintal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-grid">
+                        <button class="action-btn" onclick="showSection('community')">
+                            <i class="fas fa-camera"></i>
+                            <span>Post Farm Photo</span>
+                        </button>
+                        <button class="action-btn" onclick="startVoiceRecording()">
+                            <i class="fas fa-microphone"></i>
+                            <span>Voice Problem Report</span>
+                        </button>
+                        <button class="action-btn" onclick="showSection('analysis')">
+                            <i class="fas fa-satellite"></i>
+                            <span>Satellite Analysis</span>
+                        </button>
+                        <button class="action-btn" onclick="showSection('weather')">
+                            <i class="fas fa-cloud-rain"></i>
+                            <span>Weather Forecast</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section id="communitySection" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Farmer Community</h2>
+                    <button class="btn-primary" onclick="showPostModal()">
+                        <i class="fas fa-plus"></i> New Post
+                    </button>
+                </div>
+
+                <div class="posts-container" id="postsContainer">
+                    <!-- Posts will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Weather Section -->
+        <section id="weatherSection" class="section">
+            <div class="container">
+                <h2>Weather Forecast & Alerts</h2>
+                
+                <div class="weather-grid">
+                    <div class="weather-current">
+                        <div class="weather-card">
+                            <h3>Current Weather</h3>
+                            <div class="weather-info">
+                                <div class="weather-icon">
+                                    <i class="fas fa-sun"></i>
+                                </div>
+                                <div class="weather-details">
+                                    <p class="temperature" id="weatherTemp">28°C</p>
+                                    <p class="condition" id="weatherCondition">Sunny</p>
+                                    <p class="humidity" id="weatherHumidity">Humidity: 65%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="weather-alerts">
+                        <div class="alert-card">
+                            <h3>Weather Alerts</h3>
+                            <div id="weatherAlerts">
+                                <div class="alert-item">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Heavy rain expected tomorrow - avoid pesticide application</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forecast-container">
+                    <h3>7-Day Forecast</h3>
+                    <div class="forecast-grid" id="forecastGrid">
+                        <!-- Forecast items will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section id="analysisSection" class="section">
+            <div class="container">
+                <h2>Satellite & Crop Analysis</h2>
+                
+                <div class="upload-section">
+                    <div class="upload-card">
+                        <h3>Upload Farm Image</h3>
+                        <div class="upload-area" onclick="document.getElementById('farmImage').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload or drag image here</p>
+                            <input type="file" id="farmImage" accept="image/*" style="display: none;" onchange="analyzeFarmImage(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-results" id="analysisResults">
+                </div>
+
+                <div class="recommendations-section">
+                    <h3>Personalized Recommendations</h3>
+                    <div class="recommendation-cards" id="recommendationCards">
+                        <div class="recommendation-card">
+                            <i class="fas fa-water"></i>
+                            <h4>Irrigation</h4>
+                            <p>Water your crops early morning (5-7 AM) for optimal absorption</p>
+                        </div>
+                        <div class="recommendation-card">
+                            <i class="fas fa-leaf"></i>
+                            <h4>Fertilizer</h4>
+                            <p>Apply nitrogen-rich fertilizer in 2 weeks for better growth</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Section -->
+        <section id="chatSection" class="section">
+            <div class="container">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h3><i class="fas fa-robot"></i> AI Agriculture Assistant</h3>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <p>Hello! I'm your AI agriculture assistant. How can I help you today?</p>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <div class="chat-input">
+                            <input type="text" id="chatInput" placeholder="Ask me about farming, weather, crops..." onkeypress="handleChatKeyPress(event)">
+                            <button onclick="startVoiceChat()" class="voice-btn">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button onclick="sendChatMessage()" class="send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="postModal" class="modal">
+        <div class="modal-content post-modal-content">
+            <div class="modal-header">
+                <h3>Create New Post</h3>
+                <span class="close" onclick="hidePostModal()">&times;</span>
+            </div>
+            <form id="newPostForm">
+                <div class="input-group">
+                    <textarea id="postDescription" placeholder="Describe your farming issue or share your experience..." rows="4"></textarea>
+                </div>
+                <div class="input-group">
+                    <input type="file" id="postImage" accept="image/*">
+                </div>
+                <div class="voice-section">
+                    <button type="button" class="btn-voice" onclick="recordVoiceProblem()">
+                        <i class="fas fa-microphone"></i> Record Voice Problem
+                    </button>
+                    <div id="voiceStatus" class="voice-status"></div>
+                </div>
+                <button type="submit" class="btn-primary">Post</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="voiceModal" class="modal">
+        <div class="modal-content voice-modal">
+            <h3>Voice Recording</h3>
+            <div class="voice-animation" id="voiceAnimation">
+                <div class="pulse-ring"></div>
+                <i class="fas fa-microphone"></i>
+            </div>
+            <p id="voiceInstructions">Click to start recording...</p>
+            <div class="voice-controls">
+                <button id="voiceRecordBtn" class="btn-voice-record" onclick="toggleVoiceRecording()">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="btn-secondary" onclick="hideVoiceModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/main.js"></script>
+</body>
+</html>
